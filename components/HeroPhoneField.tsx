@@ -324,7 +324,16 @@ export default function HeroPhoneField() {
       play();
     }
 
+    // En el celular la barra del navegador cambia el alto del hero al hacer
+    // scroll: solo se rearma la sala si cambia el ancho o el alto cambia mucho,
+    // así la animación no salta.
+    let lastW = W;
+    let lastH = H;
     const ro = new ResizeObserver(() => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === lastW && Math.abs(rect.height - lastH) < lastH * 0.15) return;
+      lastW = rect.width;
+      lastH = rect.height;
       layout();
       if (reduced) drawStatic();
     });
