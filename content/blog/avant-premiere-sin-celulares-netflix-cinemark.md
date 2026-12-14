@@ -10,7 +10,11 @@ ctaLabel: "Hacé tu estreno libre de celulares"
 
 En noviembre de 2026, una película de Netflix tuvo su avant premiere en un Cinemark de Buenos Aires. Para esa función, la sala fue un espacio libre de celulares: cada invitado entró con su teléfono, pero dentro de una funda NOUFON que bloqueaba la señal durante toda la proyección. El celular siguió con cada persona. Lo que cambió fue que dejó de competir con la película.
 
-Podés ver cómo fue en este video corto: [la avant premiere de Netflix con NOUFON](https://www.youtube.com/shorts/GowQovHjxUE).
+Así fue la función:
+
+<div style="max-width:340px;margin:0 auto 2rem;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0F2D3D;">
+<iframe src="https://www.youtube.com/embed/GowQovHjxUE?rel=0" title="NOUFON en la avant premiere de Netflix en Cinemark" style="width:100%;height:100%;border:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+</div>
 
 ## Por qué un estreno es el lugar donde más importa
 

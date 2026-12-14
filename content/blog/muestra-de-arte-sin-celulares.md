@@ -10,6 +10,12 @@ ctaLabel: "Llevá NOUFON a tu muestra"
 
 En cualquier muestra de arte se repite la misma escena: alguien llega frente a una obra, levanta el celular, saca la foto y pasa a la siguiente. Muchas veces la obra se mira más tiempo en la pantalla que en la pared. Por eso llevamos NOUFON a una muestra de arte: para que la visita volviera a ser lo que el artista y el curador pensaron, un recorrido para mirar con atención.
 
+Así fue la muestra:
+
+<div style="max-width:340px;margin:0 auto 2rem;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0F2D3D;">
+<iframe src="https://www.youtube.com/embed/Bvsv_L_BhaE?rel=0" title="NOUFON en una muestra de arte" style="width:100%;height:100%;border:0;" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+</div>
+
 ## Lo que el celular le quita a una muestra
 
 El teléfono no es el enemigo del arte, pero cambia la forma de mirar:
