@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getAllPosts, getAllVerticales, getHome } from '@/lib/content';
-import { SITE } from '@/lib/site';
+import { getAllPosts, getAllVerticales, getApp, getHome } from '@/lib/content';
+import { APP_PATH, SITE } from '@/lib/site';
 import CtaLink from '@/components/CtaLink';
 import DragScroller from '@/components/DragScroller';
 import Marquee from '@/components/Marquee';
 import BeforeAfter from '@/components/BeforeAfter';
 import CalculadoraROI from '@/components/CalculadoraROI';
 import VideoSection from '@/components/VideoSection';
+import AppTeaser from '@/components/AppTeaser';
 
 export const metadata: Metadata = {
   title: 'NOUFON — Creamos espacios libres de celulares',
@@ -37,6 +38,7 @@ export default function Home() {
   const verticales = getAllVerticales();
   const home = getHome();
   const posts = getAllPosts();
+  const app = getApp();
 
   return (
     <main>
@@ -46,6 +48,10 @@ export default function Home() {
       <section className="hero">
         <div className="hero-mesh" />
         <div className="hero-inner container on-dark">
+          <Link href={APP_PATH} className="hero-pill">
+            <span className="hero-pill-tag">Nuevo</span>
+            {app.anuncio} →
+          </Link>
           <span className="kicker">{home.heroKicker}</span>
           <h1 className="display" style={{ maxWidth: '15ch' }}>
             {home.heroTituloA}{' '}
@@ -158,6 +164,9 @@ export default function Home() {
           />
         </div>
       </section>
+
+      {/* ── ADELANTO: APP PARA CLASES (content/app.json) ── */}
+      <AppTeaser />
 
       {/* ── CALCULADORA ROI ── */}
       <section className="section section-gray">

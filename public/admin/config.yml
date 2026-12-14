@@ -125,6 +125,72 @@ collections:
           - { name: ctaPrimario, label: 'Cierre · Botón principal', widget: string }
           - { name: ctaSecundario, label: 'Cierre · Botón secundario', widget: string }
 
+      - name: app
+        label: App para clases (adelanto)
+        file: content/app.json
+        description: >-
+          Textos del adelanto de la app: el aviso de la portada, la sección de la
+          portada y la página /app-celular-en-clase/.
+        fields:
+          - { name: estado, label: 'Etiqueta de estado (ej. Próximamente)', widget: string }
+          - { name: anuncio, label: 'Portada · Aviso arriba del título', widget: string }
+
+          - { name: kicker, label: 'Sección · Etiqueta', widget: string }
+          - { name: titulo, label: 'Sección · Título', widget: string }
+          - { name: bajada, label: 'Sección · Texto', widget: text }
+          - name: puntos
+            label: 'Sección · Puntos clave'
+            widget: list
+            fields:
+              - name: icon
+                label: Ícono
+                widget: select
+                options: [focus, users, teacher, shield, spark, eye, lock, clock, fileCheck, globe, hand, badge, mask, moon, mic, scale, gavel, briefcase, signalOff, doc, heart, building]
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: ctaPrimario, label: 'Botón principal (va al formulario)', widget: string }
+          - { name: ctaWhatsapp, label: 'Botón de WhatsApp', widget: string }
+          - { name: mensajeWhatsapp, label: 'Mensaje que se precarga en WhatsApp', widget: text }
+          - { name: nota, label: 'Nota debajo de los botones', widget: string }
+
+          - name: mockup
+            label: 'Ilustración del celular'
+            widget: object
+            fields:
+              - { name: titulo, label: Título de la pantalla, widget: string }
+              - { name: subtitulo, label: Subtítulo, widget: string }
+              - { name: bloqueadas, label: Apps en pausa, widget: list }
+              - { name: permitidas, label: Apps disponibles, widget: list }
+
+          - { name: seoTitulo, label: 'Página · Título para Google', widget: string }
+          - { name: seoDescripcion, label: 'Página · Descripción para Google', widget: text }
+          - { name: heroTitulo, label: 'Página · Título principal', widget: string }
+          - { name: heroBajada, label: 'Página · Subtítulo', widget: text }
+
+          - { name: pasosKicker, label: 'Página · Pasos · Etiqueta', widget: string }
+          - { name: pasosTitulo, label: 'Página · Pasos · Título', widget: string }
+          - name: pasos
+            label: 'Página · Pasos'
+            widget: list
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+
+          - { name: complementoKicker, label: 'Página · Fundas y app · Etiqueta', widget: string }
+          - { name: complementoTitulo, label: 'Página · Fundas y app · Título', widget: string }
+          - { name: complementoTexto, label: 'Página · Fundas y app · Texto', widget: text }
+
+          - name: faqs
+            label: 'Página · Preguntas frecuentes'
+            widget: list
+            fields:
+              - { name: q, label: Pregunta, widget: string }
+              - { name: a, label: Respuesta, widget: text }
+
+          - { name: ctaKicker, label: 'Página · Cierre · Etiqueta', widget: string }
+          - { name: ctaTitulo, label: 'Página · Cierre · Título', widget: string }
+          - { name: ctaBajada, label: 'Página · Cierre · Texto', widget: text }
+
   # ══════════════════════════════════════════════════════════════════════════
   # 2. SOLUCIONES (una por espacio)
   # ══════════════════════════════════════════════════════════════════════════

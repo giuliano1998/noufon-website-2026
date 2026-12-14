@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getAllVerticales, getSite } from '@/lib/content';
+import { APP_PATH } from '@/lib/site';
 
 export default function Footer() {
   const verticales = getAllVerticales();
@@ -33,6 +34,7 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Recursos</h4>
             <ul>
+              <li><Link href={APP_PATH}>App para clases (próximamente)</Link></li>
               <li><Link href="/blog/">Blog</Link></li>
               <li><Link href="/leyes-celulares-argentina/">Leyes por provincia</Link></li>
               <li><a href="/ley-15534-celulares-escuela.html">Ley 15.534</a></li>

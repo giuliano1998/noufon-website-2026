@@ -117,6 +117,40 @@ export interface HomeContent {
   ctaSecundario: string;
 }
 
+/** Adelanto de la app NOUFON para clases (content/app.json). */
+export interface AppContent {
+  estado: string;
+  anuncio: string;
+  kicker: string;
+  titulo: string;
+  bajada: string;
+  puntos: Beneficio[];
+  ctaPrimario: string;
+  ctaWhatsapp: string;
+  mensajeWhatsapp: string;
+  nota: string;
+  mockup: {
+    titulo: string;
+    subtitulo: string;
+    bloqueadas: string[];
+    permitidas: string[];
+  };
+  seoTitulo: string;
+  seoDescripcion: string;
+  heroTitulo: string;
+  heroBajada: string;
+  pasosKicker: string;
+  pasosTitulo: string;
+  pasos: Paso[];
+  complementoKicker: string;
+  complementoTitulo: string;
+  complementoTexto: string;
+  faqs: Faq[];
+  ctaKicker: string;
+  ctaTitulo: string;
+  ctaBajada: string;
+}
+
 export interface SiteContent {
   tagline: string;
   email: string;

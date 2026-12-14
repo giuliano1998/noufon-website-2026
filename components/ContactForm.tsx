@@ -28,23 +28,26 @@ export default function ContactForm({
   const params = useSearchParams();
   const vertical = params.get('vertical') ?? '';
   const piloto = params.get('piloto') === '1';
+  // ?interes=app → consulta por la app para clases (adelanto).
+  const esApp = params.get('interes') === 'app';
   const nombreVertical = verticalLabels[vertical] ?? '';
 
   const [enviando, setEnviando] = useState(false);
   const [ok, setOk] = useState(false);
   const [error, setError] = useState('');
 
-  const labelOrg = orgLabel[vertical] ?? 'Institución / organización';
+  const labelOrg = orgLabel[vertical] ?? (esApp ? 'Nombre del colegio' : 'Institución / organización');
 
   const titulo = useMemo(() => {
     if (piloto) return 'Pedí un piloto';
+    if (esApp) return 'Consultá por la app NOUFON';
     if (nombreVertical) {
       return `Hablemos sobre ${
         nombreVertical.toLowerCase() === 'colegios' ? 'tu colegio' : nombreVertical.toLowerCase()
       }`;
     }
     return 'Hablemos sobre tu espacio';
-  }, [piloto, nombreVertical]);
+  }, [piloto, esApp, nombreVertical]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,6 +64,7 @@ export default function ContactForm({
     const etiquetas = [
       vertical ? `[Vertical: ${vertical}]` : '',
       piloto ? '[Pide PILOTO]' : '',
+      esApp ? '[Interés: APP en clase]' : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -86,7 +90,12 @@ export default function ContactForm({
       setOk(true);
       const w = window as unknown as { dataLayer?: unknown[] };
       w.dataLayer = w.dataLayer || [];
-      w.dataLayer.push({ event: 'contact_form_submit', vertical: vertical || 'general', piloto });
+      w.dataLayer.push({
+        event: 'contact_form_submit',
+        vertical: vertical || (esApp ? 'app' : 'general'),
+        piloto,
+        interes: esApp ? 'app' : '',
+      });
     } catch {
       setError('No pudimos enviar el formulario. Probá de nuevo o escribinos por WhatsApp.');
     } finally {
@@ -97,7 +106,8 @@ export default function ContactForm({
   if (ok) {
     return (
       <div className="form-ok" role="status">
-        ¡Gracias! Recibimos tu consulta{nombreVertical ? ` sobre ${nombreVertical.toLowerCase()}` : ''} y
+        ¡Gracias! Recibimos tu consulta
+        {nombreVertical ? ` sobre ${nombreVertical.toLowerCase()}` : esApp ? ' sobre la app' : ''} y
         te respondemos en menos de 24 horas hábiles.
       </div>
     );
@@ -109,6 +119,8 @@ export default function ContactForm({
       <p className="lead" style={{ marginBottom: '2.4rem' }}>
         {piloto
           ? 'Probá NOUFON en tu espacio con un piloto acotado, sin compromiso de continuidad.'
+          : esApp
+          ? 'Estamos desarrollando una app que bloquea las aplicaciones que distraen en clase. Dejanos tus datos y te contamos cómo sumar tu colegio a los primeros pilotos.'
           : 'Dejanos tus datos y te respondemos en menos de 24 horas hábiles, con información concreta.'}
       </p>
       <form onSubmit={onSubmit} noValidate>
@@ -139,7 +151,7 @@ export default function ContactForm({
           </div>
           <div className="form-field full">
             <label htmlFor="f-mensaje">¿Qué querés saber?</label>
-            <textarea id="f-mensaje" name="mensaje" placeholder="Contanos sobre tu espacio o hacé tu consulta…" maxLength={3000} />
+            <textarea id="f-mensaje" name="mensaje" placeholder={esApp ? 'Contanos cuántos cursos y alumnos tiene tu colegio, o hacé tu consulta…' : 'Contanos sobre tu espacio o hacé tu consulta…'} maxLength={3000} />
           </div>
         </div>
 

@@ -787,6 +787,86 @@ a { color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] { opacity: 0; transform: translateY(26px); }
 }
+/* ── App para clases (adelanto) ──────────────────────────── */
+.hero-pill {
+  display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 0.6rem;
+  margin-bottom: 1.6rem;
+  padding: 0.35rem 1rem 0.35rem 0.35rem;
+  border-radius: 50px;
+  border: 1px solid rgba(45,212,191,0.35);
+  background: rgba(45,212,191,0.08);
+  color: rgba(255,255,255,0.86);
+  font-size: 0.82rem; font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.hero-pill:hover { border-color: var(--teal); background: rgba(45,212,191,0.14); }
+.hero-pill-tag, .app-badge {
+  flex: none;
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  background: var(--teal); color: var(--dark);
+  font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.app-badge { padding: 0.4rem 0.95rem; font-size: 0.72rem; }
+
+.nav-app { display: inline-flex; align-items: center; gap: 0.45rem; }
+.nav-pill {
+  padding: 0.12rem 0.5rem;
+  border-radius: 50px;
+  background: rgba(45,212,191,0.16); color: var(--teal-deep);
+  font-size: 0.62rem; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+.app-points { list-style: none; margin: 2.2rem 0 2.4rem; display: flex; flex-direction: column; gap: 1.4rem; }
+.app-points li { display: grid; grid-template-columns: 26px 1fr; gap: 1rem; align-items: start; }
+.app-points svg { color: var(--teal-deep); margin-top: 2px; }
+.on-dark .app-points svg { color: var(--teal); }
+.app-points h3 { margin-bottom: 0.3rem; }
+.app-points p { color: var(--text-soft); line-height: 1.6; font-size: 0.95rem; }
+.on-dark .app-points p { color: rgba(255,255,255,0.66); }
+.app-note { margin-top: 1.6rem; font-size: 0.88rem; color: rgba(255,255,255,0.6); }
+.app-note a { color: var(--teal); font-weight: 700; text-decoration: none; }
+.app-note a:hover { text-decoration: underline; }
+
+.app-mock { background: linear-gradient(180deg, #123546 0%, var(--dark-2) 100%); }
+.app-mock-screen { position: absolute; inset: 0; padding: 52px 18px 20px; color: var(--white); overflow: hidden; }
+.app-mock-head {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 0.55rem; row-gap: 0.15rem;
+  align-items: center;
+  padding: 1rem 1rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(45,212,191,0.12);
+  border: 1px solid rgba(45,212,191,0.28);
+  margin-bottom: 1.3rem;
+}
+.app-mock-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(45,212,191,0.2);
+}
+.app-mock-title { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
+.app-mock-sub { grid-column: 2; font-size: 0.74rem; color: rgba(255,255,255,0.62); }
+.app-mock-label {
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin: 0 0 0.55rem 0.2rem;
+}
+.app-mock-list { list-style: none; margin-bottom: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.app-mock-list li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.62rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  font-size: 0.8rem; font-weight: 600;
+}
+.app-mock-list li.is-off { color: rgba(255,255,255,0.42); }
+.app-mock-list li.is-off span { text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.25); }
+.app-mock-list li.is-off svg { color: rgba(255,255,255,0.5); }
+.app-mock-ok { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+
 @media (prefers-reduced-motion: reduce) {
   .hero-mesh, .marquee-track { animation: none !important; }
   html { scroll-behavior: auto; }
@@ -804,6 +884,7 @@ a { color: inherit; }
   .hub-card:nth-child(3), .hub-card:nth-child(4), .hub-card:nth-child(5),
   .hub-card:nth-child(6) { grid-column: span 6; min-height: 300px; }
   .form-grid { grid-template-columns: 1fr; }
+  .app-teaser .app-mock { margin-top: 1rem; }
 }
 
 @media (max-width: 880px) {

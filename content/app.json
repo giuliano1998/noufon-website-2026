@@ -1,0 +1,85 @@
+{
+  "estado": "Próximamente",
+  "anuncio": "Próximamente: la app NOUFON para clases",
+
+  "kicker": "Próximamente · App NOUFON para colegios",
+  "titulo": "Una app que apaga las distracciones del celular en clase.",
+  "bajada": "Estamos desarrollando una app que bloquea las aplicaciones que distraen durante el horario de clase y deja disponibles solo las que el docente necesita. El alumno conserva su celular; las redes y los juegos esperan al recreo.",
+  "puntos": [
+    {
+      "icon": "lock",
+      "titulo": "Bloquea solo lo que distrae",
+      "texto": "Redes sociales, juegos y videos quedan en pausa durante la clase. Las herramientas de estudio siguen disponibles."
+    },
+    {
+      "icon": "clock",
+      "titulo": "Se adapta a los horarios del colegio",
+      "texto": "El colegio define cursos y franjas horarias. El bloqueo se activa en clase y se levanta en el recreo."
+    },
+    {
+      "icon": "hand",
+      "titulo": "El celular nunca cambia de manos",
+      "texto": "Sin custodia ni confiscación: cada alumno sigue teniendo su teléfono, sin las apps que compiten con la clase."
+    }
+  ],
+  "ctaPrimario": "Consultá por la app",
+  "ctaWhatsapp": "Preguntanos por WhatsApp",
+  "mensajeWhatsapp": "Hola NOUFON, quiero saber más sobre la app para bloquear aplicaciones en clase.",
+  "nota": "Estamos sumando colegios a los primeros pilotos de 2027.",
+
+  "mockup": {
+    "titulo": "Modo clase",
+    "subtitulo": "3° B · Matemática",
+    "bloqueadas": ["Redes sociales", "Juegos", "Videos", "Mensajería"],
+    "permitidas": ["Calculadora", "Diccionario", "Plataforma del colegio"]
+  },
+
+  "seoTitulo": "App para bloquear aplicaciones del celular en clase | NOUFON",
+  "seoDescripcion": "NOUFON está desarrollando una app para colegios que bloquea redes, juegos y videos durante el horario de clase, sin quitarle el celular al alumno. Consultá por los pilotos 2027.",
+  "heroTitulo": "La app que deja afuera de la clase lo que distrae del celular.",
+  "heroBajada": "Una nueva herramienta de NOUFON para colegios: bloquea las aplicaciones que compiten con la clase y deja las que sirven para aprender. Sin confiscar, sin discutir.",
+
+  "pasosKicker": "Cómo va a funcionar",
+  "pasosTitulo": "El colegio define las reglas. La app las aplica.",
+  "pasos": [
+    {
+      "titulo": "El colegio configura cursos y horarios",
+      "texto": "Se cargan los cursos y las franjas de clase. Cada colegio decide qué aplicaciones quedan en pausa y cuáles se permiten."
+    },
+    {
+      "titulo": "En clase, las apps que distraen se bloquean",
+      "texto": "Durante el horario de clase, redes, juegos y videos no se pueden abrir. Lo que el docente habilita sigue funcionando."
+    },
+    {
+      "titulo": "En el recreo, todo vuelve a la normalidad",
+      "texto": "Al terminar la franja, el bloqueo se levanta solo. Sin pedidos, sin reclamos y sin que nadie tenga que vigilar."
+    }
+  ],
+
+  "complementoKicker": "Fundas y app",
+  "complementoTitulo": "Dos caminos para el mismo objetivo: que la atención vuelva al aula.",
+  "complementoTexto": "Las fundas NOUFON cortan toda señal y funcionan desde el primer día, sin instalar nada. La app suma un camino digital para los colegios que prefieren que el celular siga disponible para estudiar, pero sin las aplicaciones que distraen. Podés consultarnos por una, por la otra o por las dos.",
+
+  "faqs": [
+    {
+      "q": "¿Qué aplicaciones bloquea la app?",
+      "a": "Las que el colegio decida. La idea es pausar las que compiten con la clase, como redes sociales, juegos y plataformas de video, y dejar disponibles las herramientas de estudio que el docente necesite."
+    },
+    {
+      "q": "¿El alumno tiene que entregar su celular?",
+      "a": "No. El celular sigue siendo del alumno y queda con él. Lo que cambia es qué aplicaciones se pueden usar durante el horario de clase."
+    },
+    {
+      "q": "¿Cuándo va a estar disponible?",
+      "a": "La app está en desarrollo. Estamos sumando colegios a los primeros pilotos de 2027. Si querés que tu colegio participe, dejanos tus datos y te contamos cómo sumarte."
+    },
+    {
+      "q": "¿Reemplaza a las fundas NOUFON?",
+      "a": "No, las complementa. Las fundas bloquean toda señal y funcionan sin instalar nada. La app es un camino digital para los colegios que quieren que el celular siga disponible para estudiar. Cada colegio puede elegir la opción que mejor le sirve, o combinarlas."
+    }
+  ],
+
+  "ctaKicker": "Sumate a los pilotos",
+  "ctaTitulo": "¿Querés que tu colegio sea de los primeros?",
+  "ctaBajada": "Contanos sobre tu colegio y te avisamos cómo sumarte a los primeros pilotos de la app."
+}

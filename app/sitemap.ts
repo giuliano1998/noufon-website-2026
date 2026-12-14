@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllVerticales, getPostsMarkdown } from '@/lib/content';
-import { SITE } from '@/lib/site';
+import { APP_PATH, SITE } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     })),
+    { url: `${SITE.url}${APP_PATH}`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/leyes-celulares-argentina/`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE.url}/blog/`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     ...getPostsMarkdown().map((p) => ({

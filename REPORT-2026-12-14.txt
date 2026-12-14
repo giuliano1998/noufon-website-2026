@@ -1,0 +1,55 @@
+════════════════════════════════════════════════════════════
+  NOUFON BUILD REPORT
+════════════════════════════════════════════════════════════
+
+Fecha: 2026-12-14
+Branch: claude/app-celular-en-clase (PR, sin merge a main)
+Status: READY FOR REVIEW
+
+────────────────────────────────────────────────────────────
+CAMBIOS REALIZADOS: adelanto de la app para clases
+────────────────────────────────────────────────────────────
+
+CONTENIDO
+   - content/app.json (nuevo): todos los textos del adelanto. Editable desde
+     /admin > Inicio > "App para clases (adelanto)". Todos los campos están
+     declarados en public/admin/config.yml (trampa conocida #3).
+
+HOME
+   - Aviso "Nuevo · Próximamente: la app NOUFON para clases" arriba del título
+     del hero, enlaza a la página de la app.
+   - Sección nueva (oscura, split) entre "Antes/Después" y la calculadora:
+     qué hace la app, 3 puntos con íconos de línea, ilustración de celular en
+     "modo clase" (HTML/CSS, sin imágenes) y 2 CTAs.
+
+PÁGINA NUEVA /app-celular-en-clase/
+   - Hero, qué hace, cómo va a funcionar (3 pasos), "Fundas y app",
+     preguntas frecuentes con schema FAQPage, cierre con CTAs.
+   - Sumada al sitemap, al menú ("App · Pronto") y al pie (Recursos).
+
+CTA PARA CONSULTAR
+   - Botón principal -> /contacto/?interes=app : el formulario cambia título,
+     texto y etiqueta del colegio, y el mail llega con [Interés: APP en clase].
+     El evento contact_form_submit suma interes: "app".
+   - Botón WhatsApp con mensaje precargado (se edita desde el panel).
+   - Ambos disparan cta_vertical con vertical "app" (GTM/GA4/Pixel).
+   - CtaLink acepta "external" para abrir enlaces externos en otra pestaña.
+
+NO SE TOCÓ
+   - content/blog, páginas históricas .html, _redirects, función de contacto,
+     GTM/GA4/Pixel.
+
+────────────────────────────────────────────────────────────
+TESTING
+────────────────────────────────────────────────────────────
+   - JSON y config.yml validados (parsean).
+   - npm run build NO corrido en esta sesión (sin dependencias instaladas):
+     queda a cargo del deploy preview de Netlify del PR.
+
+────────────────────────────────────────────────────────────
+PENDIENTES / DECISIONES DE GIULIANO
+────────────────────────────────────────────────────────────
+   - Nombre público de la app: los textos dicen "app NOUFON", no "NoufonX".
+   - La portada y "Cómo funciona" dicen "sin apps" (hablando de las fundas):
+     revisar si conviene ajustar esa frase ahora que se anuncia una app.
+   - Revisar el deploy preview y, si está bien, hacer merge a main.
