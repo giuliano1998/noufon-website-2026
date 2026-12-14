@@ -53,3 +53,28 @@ PENDIENTES / DECISIONES DE GIULIANO
    - La portada y "Cómo funciona" dicen "sin apps" (hablando de las fundas):
      revisar si conviene ajustar esa frase ahora que se anuncia una app.
    - Revisar el deploy preview y, si está bien, hacer merge a main.
+
+════════════════════════════════════════════════════════════
+SESIÓN 2 (2026-12-14) — FONDO ANIMADO EN EL HERO DE LA HOME
+════════════════════════════════════════════════════════════
+Rama claude/portada-fondo-animado, sale de claude/app-celular-en-clase
+(PR #2) para no pisar el aviso de la app. No se tocaron textos.
+
+CAMBIOS
+   - components/HeroPhoneField.tsx (nuevo): canvas 2D, sin video ni
+     librerías nuevas. Loop de ~13 s: celulares encendidos con
+     notificaciones → una ola sale desde el título y a cada uno se le
+     cierra la funda (sube desde abajo, borde turquesa, pulso) → calma →
+     algunos se vuelven a encender.
+   - Se pausa fuera de pantalla y con la pestaña oculta. DPR con tope
+     1.75; menos celulares en mobile.
+   - prefers-reduced-motion: un solo cuadro quieto, sin animación.
+   - app/page.tsx: suma <HeroPhoneField /> y .hero-veil; .hero-rise hace
+     entrar el título y los botones en cascada.
+   - app/globals.css: .hero-field, .hero-veil (velo para que el texto se
+     lea; más parejo en mobile), animación hero-rise.
+
+TESTING
+   - Cuadros renderizados con la lógica real del componente en un canvas
+     headless (desktop 1440x800 y mobile 390x760) para revisar
+     legibilidad y la ola. npm run build lo hace el deploy preview.

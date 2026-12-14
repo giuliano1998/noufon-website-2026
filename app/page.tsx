@@ -9,6 +9,7 @@ import BeforeAfter from '@/components/BeforeAfter';
 import CalculadoraROI from '@/components/CalculadoraROI';
 import VideoSection from '@/components/VideoSection';
 import AppTeaser from '@/components/AppTeaser';
+import HeroPhoneField from '@/components/HeroPhoneField';
 
 export const metadata: Metadata = {
   title: 'NOUFON — Creamos espacios libres de celulares',
@@ -47,7 +48,9 @@ export default function Home() {
       {/* ── HERO raíz multi-vertical ── */}
       <section className="hero">
         <div className="hero-mesh" />
-        <div className="hero-inner container on-dark">
+        <HeroPhoneField />
+        <div className="hero-veil" />
+        <div className="hero-inner hero-rise container on-dark">
           <Link href={APP_PATH} className="hero-pill">
             <span className="hero-pill-tag">Nuevo</span>
             {app.anuncio} →
