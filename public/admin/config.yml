@@ -89,27 +89,6 @@ collections:
           - { name: verticalesKicker, label: 'Espacios · Etiqueta', widget: string }
           - { name: verticalesTitulo, label: 'Espacios · Título', widget: string }
 
-          - { name: comoFuncionaKicker, label: 'Cómo funciona · Etiqueta', widget: string }
-          - { name: comoFuncionaTitulo, label: 'Cómo funciona · Título', widget: string }
-          - { name: comoFuncionaBajada, label: 'Cómo funciona · Bajada', widget: text }
-          - name: pasos
-            label: 'Cómo funciona · Pasos'
-            widget: list
-            label_singular: paso
-            summary: '{{fields.titulo}}'
-            fields:
-              - { name: titulo, label: Título del paso, widget: string }
-              - { name: texto, label: Descripción, widget: text }
-
-          - name: stats
-            label: Cifras destacadas
-            widget: list
-            label_singular: cifra
-            summary: '{{fields.numero}} — {{fields.texto}}'
-            fields:
-              - { name: numero, label: 'Número (ej. 84%)', widget: string }
-              - { name: texto, label: Descripción, widget: text }
-
           - { name: comparativaKicker, label: 'Antes/Después · Etiqueta', widget: string }
           - { name: comparativaTitulo, label: 'Antes/Después · Título', widget: string }
           - { name: comparativaBajada, label: 'Antes/Después · Bajada', widget: text }
@@ -124,6 +103,117 @@ collections:
           - { name: ctaBajada, label: 'Cierre · Texto', widget: text }
           - { name: ctaPrimario, label: 'Cierre · Botón principal', widget: string }
           - { name: ctaSecundario, label: 'Cierre · Botón secundario', widget: string }
+
+      - name: eventos-equipo
+        label: Eventos · Fundas y equipamiento
+        file: content/eventos-equipo.json
+        description: >-
+          Sección de la portada sobre fundas y equipamiento para eventos, con
+          alquiler o venta, videos y pedido de cotización.
+        fields:
+          - { name: kicker, label: 'Etiqueta', widget: string }
+          - { name: titulo, label: 'Título', widget: string }
+          - { name: bajada, label: 'Texto', widget: text }
+          - name: equipos
+            label: Equipamiento
+            widget: list
+            label_singular: equipo
+            summary: '{{fields.titulo}}'
+            fields:
+              - { name: imagen, label: Foto, widget: image }
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - name: modalidades
+            label: 'Modalidades (alquiler / venta)'
+            widget: list
+            label_singular: modalidad
+            summary: '{{fields.titulo}}'
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: videosKicker, label: 'Videos · Etiqueta', widget: string }
+          - name: videos
+            label: 'Videos (shorts de YouTube)'
+            widget: list
+            label_singular: video
+            summary: '{{fields.titulo}}'
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - name: youtubeId
+                label: 'Código del video'
+                widget: string
+                hint: 'Lo que va después de /shorts/ en el enlace. Ejemplo: en youtube.com/shorts/GowQovHjxUE el código es GowQovHjxUE.'
+                pattern: ['^[A-Za-z0-9_-]{11}$', 'Pegá solo el código de 11 caracteres']
+          - { name: ctaPrimario, label: 'Botón principal (va al formulario de cotización)', widget: string }
+          - { name: ctaWhatsapp, label: 'Botón de WhatsApp', widget: string }
+          - { name: mensajeWhatsapp, label: 'Mensaje que se precarga en WhatsApp', widget: text }
+          - { name: nota, label: 'Nota debajo de los botones', widget: string }
+
+      - name: app
+        label: App para clases (adelanto)
+        file: content/app.json
+        description: >-
+          Textos del adelanto de la app: el aviso de la portada, la sección de la
+          portada y la página /app-celular-en-clase/.
+        fields:
+          - { name: estado, label: 'Etiqueta de estado (ej. Próximamente)', widget: string }
+          - { name: anuncio, label: 'Portada · Aviso arriba del título', widget: string }
+
+          - { name: kicker, label: 'Sección · Etiqueta', widget: string }
+          - { name: titulo, label: 'Sección · Título', widget: string }
+          - { name: bajada, label: 'Sección · Texto', widget: text }
+          - name: puntos
+            label: 'Sección · Puntos clave'
+            widget: list
+            fields:
+              - name: icon
+                label: Ícono
+                widget: select
+                options: [focus, users, teacher, shield, spark, eye, lock, clock, fileCheck, globe, hand, badge, mask, moon, mic, scale, gavel, briefcase, signalOff, doc, heart, building]
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+          - { name: ctaPrimario, label: 'Botón principal (va al formulario)', widget: string }
+          - { name: ctaWhatsapp, label: 'Botón de WhatsApp', widget: string }
+          - { name: mensajeWhatsapp, label: 'Mensaje que se precarga en WhatsApp', widget: text }
+          - { name: nota, label: 'Nota debajo de los botones', widget: string }
+
+          - name: mockup
+            label: 'Ilustración del celular'
+            widget: object
+            fields:
+              - { name: titulo, label: Título de la pantalla, widget: string }
+              - { name: subtitulo, label: Subtítulo, widget: string }
+              - { name: bloqueadas, label: Apps en pausa, widget: list }
+              - { name: permitidas, label: Apps disponibles, widget: list }
+
+          - { name: seoTitulo, label: 'Página · Título para Google', widget: string }
+          - { name: seoDescripcion, label: 'Página · Descripción para Google', widget: text }
+          - { name: heroTitulo, label: 'Página · Título principal', widget: string }
+          - { name: heroBajada, label: 'Página · Subtítulo', widget: text }
+
+          - { name: pasosKicker, label: 'Página · Pasos · Etiqueta', widget: string }
+          - { name: pasosTitulo, label: 'Página · Pasos · Título', widget: string }
+          - name: pasos
+            label: 'Página · Pasos'
+            widget: list
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: texto, label: Texto, widget: text }
+
+          - { name: complementoKicker, label: 'Página · Fundas y app · Etiqueta', widget: string }
+          - { name: complementoTitulo, label: 'Página · Fundas y app · Título', widget: string }
+          - { name: complementoTexto, label: 'Página · Fundas y app · Texto', widget: text }
+
+          - name: faqs
+            label: 'Página · Preguntas frecuentes'
+            widget: list
+            fields:
+              - { name: q, label: Pregunta, widget: string }
+              - { name: a, label: Respuesta, widget: text }
+
+          - { name: ctaKicker, label: 'Página · Cierre · Etiqueta', widget: string }
+          - { name: ctaTitulo, label: 'Página · Cierre · Título', widget: string }
+          - { name: ctaBajada, label: 'Página · Cierre · Texto', widget: text }
 
   # ══════════════════════════════════════════════════════════════════════════
   # 2. SOLUCIONES (una por espacio)

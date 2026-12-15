@@ -20,6 +20,9 @@ export const SITE = {
   ogImage: 'https://noufon.com/og-image.jpg',
 };
 
+/** Ruta de la página de la app para clases. Única fuente para menú, pie y sitemap. */
+export const APP_PATH = '/app-celular-en-clase/';
+
 /** Push del evento cta_vertical a dataLayer (GTM/GA4) y Meta Pixel. */
 export function trackCtaVertical(vertical: string, label: string) {
   if (typeof window === 'undefined') return;

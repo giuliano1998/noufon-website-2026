@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getAllPosts, getAllVerticales, getHome } from '@/lib/content';
-import { SITE } from '@/lib/site';
+import { getAllPosts, getAllVerticales, getApp, getHome } from '@/lib/content';
+import { APP_PATH, SITE } from '@/lib/site';
 import CtaLink from '@/components/CtaLink';
 import DragScroller from '@/components/DragScroller';
 import Marquee from '@/components/Marquee';
 import BeforeAfter from '@/components/BeforeAfter';
 import CalculadoraROI from '@/components/CalculadoraROI';
 import VideoSection from '@/components/VideoSection';
+import AppTeaser from '@/components/AppTeaser';
+import HeroPhoneField from '@/components/HeroPhoneField';
+import EventosEquipo from '@/components/EventosEquipo';
 
 export const metadata: Metadata = {
   title: 'NOUFON — Creamos espacios libres de celulares',
@@ -37,6 +40,7 @@ export default function Home() {
   const verticales = getAllVerticales();
   const home = getHome();
   const posts = getAllPosts();
+  const app = getApp();
 
   return (
     <main>
@@ -45,7 +49,13 @@ export default function Home() {
       {/* ── HERO raíz multi-vertical ── */}
       <section className="hero">
         <div className="hero-mesh" />
-        <div className="hero-inner container on-dark">
+        <HeroPhoneField />
+        <div className="hero-veil" />
+        <div className="hero-inner hero-rise container on-dark">
+          <Link href={APP_PATH} className="hero-pill">
+            <span className="hero-pill-tag">Nuevo</span>
+            {app.anuncio} →
+          </Link>
           <span className="kicker">{home.heroKicker}</span>
           <h1 className="display" style={{ maxWidth: '15ch' }}>
             {home.heroTituloA}{' '}
@@ -77,6 +87,9 @@ export default function Home() {
           <p className="lead">{home.tesisParrafo2}</p>
         </div>
       </section>
+
+      {/* ── EVENTOS: fundas y equipamiento, alquiler o venta (content/eventos-equipo.json) ── */}
+      <EventosEquipo />
 
       {/* ── VIDEO GRANDE — ancla del nav "Cómo funciona" ── */}
       <VideoSection
@@ -114,34 +127,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CÓMO FUNCIONA ── */}
-      <section className="section section-dark on-dark" id="como-funciona">
-        <div className="container">
-          <div data-reveal style={{ maxWidth: 680 }}>
-            <span className="kicker">{home.comoFuncionaKicker}</span>
-            <h2 className="h2">{home.comoFuncionaTitulo}</h2>
-            <p className="lead" style={{ marginTop: '1rem' }}>{home.comoFuncionaBajada}</p>
-          </div>
-          <div className="steps" data-reveal="stagger">
-            {home.pasos.map((paso, i) => (
-              <div className="step" key={paso.titulo}>
-                <span className="step-num">Paso {i + 1}</span>
-                <h3 className="h3">{paso.titulo}</h3>
-                <p>{paso.texto}</p>
-              </div>
-            ))}
-          </div>
-          <div className="stats" data-reveal="stagger">
-            {home.stats.map((s) => (
-              <div className="stat" key={s.numero + s.texto}>
-                <div className="stat-num">{s.numero}</div>
-                <p className="stat-label">{s.texto}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── ANTES / DESPUÉS ── */}
       <section className="section">
         <div className="container">
@@ -158,6 +143,9 @@ export default function Home() {
           />
         </div>
       </section>
+
+      {/* ── ADELANTO: APP PARA CLASES (content/app.json) ── */}
+      <AppTeaser />
 
       {/* ── CALCULADORA ROI ── */}
       <section className="section section-gray">

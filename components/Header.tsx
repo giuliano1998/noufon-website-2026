@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '@/components/Icons';
 import type { IconName, VerticalNav } from '@/lib/types';
+import { APP_PATH } from '@/lib/site';
 
 /*
  * Componente CLIENTE: no puede leer archivos del disco.
@@ -48,7 +49,7 @@ export default function Header({ verticales }: { verticales: VerticalNav[] }) {
     <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
       <div className="header-inner">
         <Link href="/" className="logo" onClick={closeAll}>
-          NOUFON<span>.</span>
+          <img src="/logo-noufon.png" alt="NOUFON" width={373} height={116} className="logo-img" />
         </Link>
 
         <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Principal">
@@ -80,6 +81,9 @@ export default function Header({ verticales }: { verticales: VerticalNav[] }) {
           </div>
 
           <Link href="/#noufon-en-accion" onClick={closeAll}>Cómo funciona</Link>
+          <Link href={APP_PATH} onClick={closeAll} className="nav-app">
+            App <span className="nav-pill">Pronto</span>
+          </Link>
           <Link href="/blog/" onClick={closeAll}>Blog</Link>
           <Link href="/contacto/" onClick={closeAll}>Contacto</Link>
           <Link href="/contacto/" className="nav-cta" onClick={closeAll}>

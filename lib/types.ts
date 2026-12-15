@@ -98,11 +98,6 @@ export interface HomeContent {
   videoCta: string;
   verticalesKicker: string;
   verticalesTitulo: string;
-  comoFuncionaKicker: string;
-  comoFuncionaTitulo: string;
-  comoFuncionaBajada: string;
-  pasos: Paso[];
-  stats: { numero: string; texto: string }[];
   comparativaKicker: string;
   comparativaTitulo: string;
   comparativaBajada: string;
@@ -115,6 +110,55 @@ export interface HomeContent {
   ctaBajada: string;
   ctaPrimario: string;
   ctaSecundario: string;
+}
+
+/** Sección de fundas y equipamiento para eventos (content/eventos-equipo.json). */
+export interface EventosEquipoContent {
+  kicker: string;
+  titulo: string;
+  bajada: string;
+  equipos: { imagen: string; titulo: string; texto: string }[];
+  modalidades: { titulo: string; texto: string }[];
+  videosKicker: string;
+  videos: { titulo: string; youtubeId: string }[];
+  ctaPrimario: string;
+  ctaWhatsapp: string;
+  mensajeWhatsapp: string;
+  nota: string;
+}
+
+/** Adelanto de la app NOUFON para clases (content/app.json). */
+export interface AppContent {
+  estado: string;
+  anuncio: string;
+  kicker: string;
+  titulo: string;
+  bajada: string;
+  puntos: Beneficio[];
+  ctaPrimario: string;
+  ctaWhatsapp: string;
+  mensajeWhatsapp: string;
+  nota: string;
+  mockup: {
+    titulo: string;
+    subtitulo: string;
+    bloqueadas: string[];
+    permitidas: string[];
+  };
+  seoTitulo: string;
+  seoDescripcion: string;
+  heroTitulo: string;
+  heroBajada: string;
+  pasosKicker: string;
+  pasosTitulo: string;
+  pasos: Paso[];
+  complementoKicker: string;
+  complementoTitulo: string;
+  complementoTexto: string;
+  faqs: Faq[];
+  ctaKicker: string;
+  ctaTitulo: string;
+  ctaBajada: string;
 }
 
 export interface SiteContent {
