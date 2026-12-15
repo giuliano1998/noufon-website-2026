@@ -30,6 +30,8 @@ export default function ContactForm({
   const piloto = params.get('piloto') === '1';
   // ?interes=app → consulta por la app para clases (adelanto).
   const esApp = params.get('interes') === 'app';
+  // ?interes=cotizacion → pedido de cotización de fundas para eventos.
+  const esCotizacion = params.get('interes') === 'cotizacion';
   const nombreVertical = verticalLabels[vertical] ?? '';
 
   const [enviando, setEnviando] = useState(false);
@@ -41,13 +43,14 @@ export default function ContactForm({
   const titulo = useMemo(() => {
     if (piloto) return 'Pedí un piloto';
     if (esApp) return 'Consultá por la app NOUFON';
+    if (esCotizacion) return 'Pedí tu cotización para eventos';
     if (nombreVertical) {
       return `Hablemos sobre ${
         nombreVertical.toLowerCase() === 'colegios' ? 'tu colegio' : nombreVertical.toLowerCase()
       }`;
     }
     return 'Hablemos sobre tu espacio';
-  }, [piloto, esApp, nombreVertical]);
+  }, [piloto, esApp, esCotizacion, nombreVertical]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -65,6 +68,7 @@ export default function ContactForm({
       vertical ? `[Vertical: ${vertical}]` : '',
       piloto ? '[Pide PILOTO]' : '',
       esApp ? '[Interés: APP en clase]' : '',
+      esCotizacion ? `[Pide COTIZACIÓN · ${String(fd.get('modalidad') ?? 'Sin definir')}]` : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -94,7 +98,7 @@ export default function ContactForm({
         event: 'contact_form_submit',
         vertical: vertical || (esApp ? 'app' : 'general'),
         piloto,
-        interes: esApp ? 'app' : '',
+        interes: esApp ? 'app' : esCotizacion ? 'cotizacion' : '',
       });
     } catch {
       setError('No pudimos enviar el formulario. Probá de nuevo o escribinos por WhatsApp.');
@@ -119,6 +123,8 @@ export default function ContactForm({
       <p className="lead" style={{ marginBottom: '2.4rem' }}>
         {piloto
           ? 'Probá NOUFON en tu espacio con un piloto acotado, sin compromiso de continuidad.'
+          : esCotizacion
+          ? 'Contanos la fecha, el lugar y la cantidad de asistentes de tu evento, y si te interesa alquilar o comprar el equipamiento. Te enviamos una propuesta a medida.'
           : esApp
           ? 'Estamos desarrollando una app que bloquea las aplicaciones que distraen en clase. Dejanos tus datos y te contamos cómo sumar tu colegio a los primeros pilotos.'
           : 'Dejanos tus datos y te respondemos en menos de 24 horas hábiles, con información concreta.'}
@@ -149,9 +155,19 @@ export default function ContactForm({
             <label htmlFor="f-cargo">Tu rol</label>
             <input id="f-cargo" name="cargo" type="text" placeholder="Director/a, productor/a, gerente…" maxLength={120} />
           </div>
+          {esCotizacion && (
+            <div className="form-field full">
+              <label htmlFor="f-modalidad">¿Alquiler o compra?</label>
+              <select id="f-modalidad" name="modalidad" defaultValue="Sin definir">
+                <option value="Alquiler">Alquiler para un evento</option>
+                <option value="Venta">Compra del sistema</option>
+                <option value="Sin definir">Todavía no lo sé</option>
+              </select>
+            </div>
+          )}
           <div className="form-field full">
             <label htmlFor="f-mensaje">¿Qué querés saber?</label>
-            <textarea id="f-mensaje" name="mensaje" placeholder={esApp ? 'Contanos cuántos cursos y alumnos tiene tu colegio, o hacé tu consulta…' : 'Contanos sobre tu espacio o hacé tu consulta…'} maxLength={3000} />
+            <textarea id="f-mensaje" name="mensaje" placeholder={esApp ? 'Contanos cuántos cursos y alumnos tiene tu colegio, o hacé tu consulta…' : esCotizacion ? 'Fecha, lugar y cantidad de asistentes del evento…' : 'Contanos sobre tu espacio o hacé tu consulta…'} maxLength={3000} />
           </div>
         </div>
 

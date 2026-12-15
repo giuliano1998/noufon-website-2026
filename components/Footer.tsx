@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link href="/" className="logo">
-              NOUFON<span style={{ color: 'var(--teal)' }}>.</span>
+              <img src="/logo-noufon.png" alt="NOUFON" width={373} height={116} className="logo-img" />
             </Link>
             <p className="footer-tag">{site.tagline} Conectando con el ahora.</p>
           </div>

@@ -28,39 +28,6 @@
   "verticalesKicker": "Espacios",
   "verticalesTitulo": "Un sistema. Seis espacios donde cambia todo.",
 
-  "comoFuncionaKicker": "Cómo funciona",
-  "comoFuncionaTitulo": "Un mecanismo simple. Una transformación profunda.",
-  "comoFuncionaBajada": "Sin apps, sin infraestructura, sin capacitación. El sistema es físico y funciona desde el primer día.",
-  "pasos": [
-    {
-      "titulo": "El celular entra en la funda",
-      "texto": "Al ingresar al espacio, cada persona desliza su teléfono en una funda NOUFON y la conserva consigo. Tarda segundos."
-    },
-    {
-      "titulo": "El forro Faraday corta toda señal",
-      "texto": "WiFi, Bluetooth y datos quedan bloqueados. El dispositivo está presente pero inerte: no vibra, no suena, no tienta."
-    },
-    {
-      "titulo": "A la salida, se libera",
-      "texto": "Las estaciones de desbloqueo magnético abren la funda al instante. Sin filas, sin depósitos, sin reclamos."
-    }
-  ],
-
-  "stats": [
-    {
-      "numero": "84%",
-      "texto": "más participación estudiantil en colegios que implementaron NOUFON"
-    },
-    {
-      "numero": "72%",
-      "texto": "en la mejora de experiencias por mayor atención de los participantes"
-    },
-    {
-      "numero": "68%",
-      "texto": "de aumento en la confidencialidad de los proyectos"
-    }
-  ],
-
   "comparativaKicker": "El cambio, a la vista",
   "comparativaTitulo": "El mismo espacio. Otra atención.",
   "comparativaBajada": "Deslizá para comparar un aula con celulares y la misma aula con NOUFON.",

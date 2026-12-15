@@ -78,3 +78,29 @@ TESTING
    - Cuadros renderizados con la lógica real del componente en un canvas
      headless (desktop 1440x800 y mobile 390x760) para revisar
      legibilidad y la ola. npm run build lo hace el deploy preview.
+
+════════════════════════════════════════════════════════════
+SESIÓN 2b (2026-12-15) — LOGO, EVENTOS Y SACAR "CÓMO FUNCIONA"
+════════════════════════════════════════════════════════════
+Pedidos de Giuliano: logo oficial, sección de fundas y equipo para eventos
+con alquiler o venta y pedido de cotización, carrusel con los dos shorts
+de YouTube, y quitar la sección "Cómo funciona" con las cifras.
+
+CAMBIOS
+   - Logo: public/logo-noufon.png (wordmark turquesa condensado, sacado de
+     la presentación "NOUFON-Eventos 2026"). Header y footer usan la imagen
+     en lugar del texto "NOUFON.".
+   - content/eventos-equipo.json (nuevo, editable en /admin → Inicio →
+     "Eventos · Fundas y equipamiento"): textos, equipamiento con fotos,
+     alquiler y venta, videos (código de YouTube) y botones.
+   - components/EventosEquipo.tsx + ShortsCarousel.tsx: sección en la home
+     después de la tesis. Los shorts muestran miniatura y cargan el
+     reproductor de YouTube (nocookie) solo al tocarlos; en mobile se
+     deslizan.
+   - Fotos de fundas, estación y caja en public/eventos/ (de la misma
+     presentación).
+   - Contacto: ?interes=cotizacion cambia título y texto, suma el campo
+     "¿Alquiler o compra?" y etiqueta el mail [Pide COTIZACIÓN · …].
+   - Home: se quitó "Cómo funciona" (pasos + cifras 84/72/68%). Sus campos
+     salen de home.json, types y config.yml. El link del menú "Cómo
+     funciona" sigue yendo al video (#noufon-en-accion).

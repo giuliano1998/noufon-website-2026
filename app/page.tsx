@@ -10,6 +10,7 @@ import CalculadoraROI from '@/components/CalculadoraROI';
 import VideoSection from '@/components/VideoSection';
 import AppTeaser from '@/components/AppTeaser';
 import HeroPhoneField from '@/components/HeroPhoneField';
+import EventosEquipo from '@/components/EventosEquipo';
 
 export const metadata: Metadata = {
   title: 'NOUFON — Creamos espacios libres de celulares',
@@ -87,6 +88,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── EVENTOS: fundas y equipamiento, alquiler o venta (content/eventos-equipo.json) ── */}
+      <EventosEquipo />
+
       {/* ── VIDEO GRANDE — ancla del nav "Cómo funciona" ── */}
       <VideoSection
         src={home.videoUrl}
@@ -120,34 +124,6 @@ export default function Home() {
               </Link>
             ))}
           </DragScroller>
-        </div>
-      </section>
-
-      {/* ── CÓMO FUNCIONA ── */}
-      <section className="section section-dark on-dark" id="como-funciona">
-        <div className="container">
-          <div data-reveal style={{ maxWidth: 680 }}>
-            <span className="kicker">{home.comoFuncionaKicker}</span>
-            <h2 className="h2">{home.comoFuncionaTitulo}</h2>
-            <p className="lead" style={{ marginTop: '1rem' }}>{home.comoFuncionaBajada}</p>
-          </div>
-          <div className="steps" data-reveal="stagger">
-            {home.pasos.map((paso, i) => (
-              <div className="step" key={paso.titulo}>
-                <span className="step-num">Paso {i + 1}</span>
-                <h3 className="h3">{paso.titulo}</h3>
-                <p>{paso.texto}</p>
-              </div>
-            ))}
-          </div>
-          <div className="stats" data-reveal="stagger">
-            {home.stats.map((s) => (
-              <div className="stat" key={s.numero + s.texto}>
-                <div className="stat-num">{s.numero}</div>
-                <p className="stat-label">{s.texto}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

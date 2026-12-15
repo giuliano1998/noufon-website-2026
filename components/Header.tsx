@@ -49,7 +49,7 @@ export default function Header({ verticales }: { verticales: VerticalNav[] }) {
     <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
       <div className="header-inner">
         <Link href="/" className="logo" onClick={closeAll}>
-          NOUFON<span>.</span>
+          <img src="/logo-noufon.png" alt="NOUFON" width={373} height={116} className="logo-img" />
         </Link>
 
         <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Principal">

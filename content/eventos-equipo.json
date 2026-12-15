@@ -1,0 +1,45 @@
+{
+  "kicker": "Eventos · Alquiler o venta",
+  "titulo": "Fundas y equipamiento para eventos libres de celulares.",
+  "bajada": "Cada asistente guarda su teléfono en una funda que queda cerrada durante el evento y lo lleva consigo. Al salir, la abre en una estación de apertura. Te damos todo el equipamiento, para un evento puntual o para que lo tengas siempre.",
+
+  "equipos": [
+    {
+      "imagen": "/eventos/funda.jpg",
+      "titulo": "Fundas NOUFON",
+      "texto": "Neopreno, cierre magnético, numeración individual para controlar el inventario y colgante para llevarla encima."
+    },
+    {
+      "imagen": "/eventos/estacion.jpg",
+      "titulo": "Estaciones de apertura",
+      "texto": "Liberan el cierre en segundos. Se dimensionan según la cantidad de asistentes y los puntos de salida."
+    },
+    {
+      "imagen": "/eventos/caja.jpg",
+      "titulo": "Cajas de seguridad",
+      "texto": "Protegen las estaciones y permiten controlar dónde y cuándo se abren las fundas."
+    }
+  ],
+
+  "modalidades": [
+    {
+      "titulo": "Alquiler por evento",
+      "texto": "Llevamos el equipamiento para la fecha de tu evento. Podemos operar el ingreso y la salida con nuestro equipo, o capacitar al tuyo."
+    },
+    {
+      "titulo": "Venta del sistema",
+      "texto": "Comprás las fundas y las estaciones para usarlas en todos tus eventos. Capacitamos a tu equipo para que lo opere."
+    }
+  ],
+
+  "videosKicker": "NOUFON en eventos reales",
+  "videos": [
+    { "titulo": "Avant premiere en el cine", "youtubeId": "GowQovHjxUE" },
+    { "titulo": "Muestra de arte", "youtubeId": "Bvsv_L_BhaE" }
+  ],
+
+  "ctaPrimario": "Pedí tu cotización",
+  "ctaWhatsapp": "Cotizar por WhatsApp",
+  "mensajeWhatsapp": "Hola NOUFON, quiero cotizar fundas para un evento.",
+  "nota": "Contanos la fecha, el lugar y la cantidad de asistentes, y te enviamos una propuesta a medida."
+}

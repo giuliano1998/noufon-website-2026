@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
-import type { AppContent, HomeContent, Post, SiteContent, Vertical } from '@/lib/types';
+import type { AppContent, EventosEquipoContent, HomeContent, Post, SiteContent, Vertical } from '@/lib/types';
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * lib/content.ts — Capa de acceso al contenido.
@@ -33,6 +33,10 @@ export function getHome(): HomeContent {
 
 export function getApp(): AppContent {
   return leerJson<AppContent>('app.json');
+}
+
+export function getEventosEquipo(): EventosEquipoContent {
+  return leerJson<EventosEquipoContent>('eventos-equipo.json');
 }
 
 /** Enlace de WhatsApp con un mensaje precargado. */
