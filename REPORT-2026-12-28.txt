@@ -11,10 +11,9 @@ CAMBIOS REALIZADOS: las consultas de la web llegan a info@noufon.com
      Vuelve a info@noufon.com, la casilla que se lee.
    - La confirmación automática suma Reply-To: si la persona la responde,
      llega a la misma casilla.
-   - El email que se muestra (pie, contacto, schema, 6 páginas históricas)
-     pasa a info@noufon.com. En las históricas solo cambió ese dato.
 
 NO SE TOCÓ
+   - El email que se muestra en el sitio (va aparte, espera el ok).
    - Protecciones de la función, _redirects, GTM/GA4/Pixel, content/blog.
 
 OJO

@@ -59,7 +59,7 @@ física de su dispositivo**. No confisca: bloquea.
 | Repo | `giuliano1998/noufon-website-2026` (rama `main`) |
 | Hosting | Netlify — proyecto `polite-faun-a9dba1` |
 | Carpeta local | `~/noufon-website-2026` |
-| Email | info@noufon.com |
+| Email | hola@noufonarg.com |
 | WhatsApp | +54 9 11 6451-8851 |
 | Socios | Giuliano Raschetti · Ignacio Gianetto |
 

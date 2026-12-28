@@ -36,7 +36,8 @@ educación pasó a ser una vertical más, no la única.
 | Repositorio | `giuliano1998/noufon-website-2026` (rama `main`) | GitHub |
 | Hosting / CI | Proyecto `polite-faun-a9dba1` | Netlify |
 | Carpeta local | `~/noufon-website-2026` | Mac de Giuliano |
-| Email de contacto | info@noufon.com | Se muestra en la web y recibe el formulario |
+| Email de contacto | hola@noufonarg.com | Se muestra en la web |
+| Destino del formulario | info@noufon.com | Llegan las consultas |
 
 ### Identificadores públicos (viajan al navegador por diseño, no son secretos)
 - Google Tag Manager: `GTM-PHK2V9FW`
