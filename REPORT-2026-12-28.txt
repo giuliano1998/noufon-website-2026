@@ -1,0 +1,23 @@
+════════════════════════════════════════════════════════════
+  NOUFON BUILD REPORT
+════════════════════════════════════════════════════════════
+
+Fecha: 2026-12-28
+Branch: claude/formulario-correo-noufon (PR, sin merge a main)
+Status: READY FOR REVIEW
+
+CAMBIOS REALIZADOS: las consultas de la web llegan a info@noufon.com
+   - Desde el 12/6 (ca6b08d) el formulario avisaba a hola@noufonarg.com.
+     Vuelve a info@noufon.com, la casilla que se lee.
+   - La confirmación automática suma Reply-To: si la persona la responde,
+     llega a la misma casilla.
+
+NO SE TOCÓ
+   - El email que se muestra en el sitio (va aparte, espera el ok).
+   - Protecciones de la función, _redirects, GTM/GA4/Pixel, content/blog.
+
+OJO
+   - Si CONTACT_EMAIL_TO está cargada en Netlify, manda sobre el código.
+
+PRÓXIMAS ACCIONES
+[ ] Consulta de prueba en la preview y otra en producción
