@@ -19,7 +19,7 @@ const nodemailer = require('nodemailer');
  *  7. Los errores NUNCA devuelven stack traces ni detalles internos.
  * ──────────────────────────────────────────────────────────────────────────── */
 
-const DESTINATARIO = process.env.CONTACT_EMAIL_TO || 'hola@noufonarg.com';
+const DESTINATARIO = process.env.CONTACT_EMAIL_TO || 'info@noufon.com';
 
 /** Dominios propios autorizados a enviar el formulario. */
 const ORIGENES_PERMITIDOS = ['https://noufon.com', 'https://www.noufon.com'];
@@ -221,6 +221,9 @@ exports.handler = async (event) => {
     await transporter.sendMail({
       from: process.env.SMTP_FROM,
       to: campos.email,
+      // Si la persona responde esta confirmación, llega a NOUFON y no a la
+      // casilla personal desde la que se envía.
+      replyTo: DESTINATARIO,
       subject: 'Recibimos tu consulta — NOUFON',
       html:
         '<p>¡Gracias por escribirnos! Recibimos tu consulta y te respondemos ' +
